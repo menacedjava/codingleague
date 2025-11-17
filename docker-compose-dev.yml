@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: pdp_postgres_dev
+    environment:
+      POSTGRES_DB: pdp_coding_league
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - pdp_network
+
+volumes:
+  postgres_data:
+
+networks:
+  pdp_network:
+    driver: bridge
